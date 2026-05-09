@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  app:
+    # 1. Build using the Dockerfile in the current directory
+    build: .
+    
+    # 2. Name the container for easy identification
+    container_name: node-app
+    
+    # 3. Map Host Port : Container Port
+    ports:
+      - "3000:3000"
+    
+    # 4. Environment variables
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+    
+    # 5. Volumes: Syncs your local code with the container
+    # This allows for 'hot-reloading' without rebuilding the image
+    volumes:
+      - .:/app
+      - /app/node_modules # Anonymous volume to protect container's node_modules
+    
+    # 6. Restart policy
+    restart: always
